@@ -108,10 +108,10 @@ function applySettings() {
   document.querySelectorAll('[data-link="free"]').forEach(node => { node.href = s.freeUrl; });
 }
 
-function renderCalendar() {
+function renderCalendar(reset = false) {
   const root = document.getElementById('cal');
   if (!root) return;
-  const current = root.querySelector('[aria-selected="true"]')?.dataset.key || club.settings.activeMonth;
+  const current = (!reset && root.querySelector('[aria-selected="true"]')?.dataset.key) || club.settings.activeMonth;
   root.replaceChildren();
   const tabs = make('div', 'cal-tabs');
   tabs.setAttribute('role', 'tablist');
@@ -134,7 +134,7 @@ function renderCalendar() {
     tab.dataset.key = month.key;
     tab.setAttribute('role', 'tab');
     tab.setAttribute('aria-controls', `panel-${month.key}`);
-    tab.addEventListener('click', () => select(month.key));
+    tab.addEventListener('click', () => { root.dataset.picked = '1'; select(month.key); });
     tab.addEventListener('keydown', event => {
       const all = [...tabs.children];
       const index = all.indexOf(tab);
@@ -230,6 +230,9 @@ function parseCsv(text) {
 }
 const fetchRows = async url => (url ? parseCsv(await (await fetch(url, { cache: 'no-store' })).text()) : null);
 const monthKey = value => String(value || '').trim().toLowerCase();
+/* Если текст в таблице совпадает с текстом по умолчанию без учёта **выделений**, остаётся версия с выделениями. */
+const plain = list => (Array.isArray(list) ? list : [list]).join(' ').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
+const keepMarks = (fromSheet, fallback) => (fallback && plain(fromSheet) === plain(fallback) ? fallback : fromSheet);
 
 async function loadSheet() {
   const urls = club.sheet || {};
@@ -243,7 +246,7 @@ async function loadSheet() {
     if (monthRows) {
       monthRows.forEach(([month, quality, title, intro, button]) => {
         const found = club.months.find(m => m.key === monthKey(month));
-        if (found) Object.assign(found, { quality: quality || found.quality, title: title || found.title, intro: paragraphs(intro), button: (button || '').trim() });
+        if (found) Object.assign(found, { quality: quality || found.quality, title: title || found.title, intro: keepMarks(paragraphs(intro), found.intro), button: (button || '').trim() });
       });
     }
     if (calendarRows) {
@@ -253,12 +256,17 @@ async function loadSheet() {
         const match = String(date || '').trim().match(/^(\d+)\s+(.+)$/);
         (grouped[key] ||= []).push({ day: match ? match[1] : '', mon: match ? match[2] : '', fmt: (format || '').trim(), place: (place || '').trim(), title: (title || '').trim(), text: paragraphs(text) });
       });
-      club.months.forEach(m => { if (grouped[m.key]) m.events = grouped[m.key]; });
+      club.months.forEach(m => {
+        if (!grouped[m.key]) return;
+        grouped[m.key].forEach(e => { const old = m.events.find(o => plain(o.title) === plain(e.title)); if (old) e.text = keepMarks(e.text, old.text); });
+        m.events = grouped[m.key];
+      });
     }
     if (freeRows) {
-      club.free = freeRows.map(([title, when, sub, text]) => ({ title: (title || '').trim(), when: (when || '').trim(), sub: (sub || '').trim(), text: paragraphs(text) }));
+      const oldFree = club.free;
+      club.free = freeRows.map(([title, when, sub, text]) => { const old = oldFree.find(o => plain(o.title) === plain(title)); return { title: (title || '').trim(), when: (when || '').trim(), sub: (sub || '').trim(), text: keepMarks(paragraphs(text), old && old.text) }; });
     }
-    applySettings(); renderCalendar(); renderGifts();
+    applySettings(); renderCalendar(!document.getElementById('cal')?.dataset.picked); renderGifts();
   } catch (error) {
     console.warn('Таблица недоступна, используются значения по умолчанию', error);
   }

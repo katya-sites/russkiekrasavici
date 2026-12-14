@@ -256,9 +256,9 @@ window.CLUB = {
   }
  ],
  "sheet": {
-  "settings": "",
-  "months": "",
-  "calendar": "",
-  "free": ""
+  "settings": "https://docs.google.com/spreadsheets/d/1nvuZbwnhLqAJAM-45NTk2-KYy68oktM2w494ANUM-Qk/gviz/tq?tqx=out:csv&sheet=%D0%9D%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8",
+  "months": "https://docs.google.com/spreadsheets/d/1nvuZbwnhLqAJAM-45NTk2-KYy68oktM2w494ANUM-Qk/gviz/tq?tqx=out:csv&sheet=%D0%9C%D0%B5%D1%81%D1%8F%D1%86%D1%8B",
+  "calendar": "https://docs.google.com/spreadsheets/d/1nvuZbwnhLqAJAM-45NTk2-KYy68oktM2w494ANUM-Qk/gviz/tq?tqx=out:csv&sheet=%D0%9A%D0%B0%D0%BB%D0%B5%D0%BD%D0%B4%D0%B0%D1%80%D1%8C",
+  "free": "https://docs.google.com/spreadsheets/d/1nvuZbwnhLqAJAM-45NTk2-KYy68oktM2w494ANUM-Qk/gviz/tq?tqx=out:csv&sheet=%D0%9F%D1%80%D0%B5%D0%B4%D0%B4%D0%B2%D0%B5%D1%80%D0%B8%D0%B5"
  }
 };
