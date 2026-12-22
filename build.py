@@ -10,7 +10,7 @@ css = (root / 'css/style.css').read_text(encoding='utf-8').rstrip('\n')
 css = re.sub(r'url\("\.\./(assets/[^"]+)"\)', lambda m: f'url("{data_uri(m.group(1))}")', css)
 js = (root / 'js/main.js').read_text(encoding='utf-8').rstrip('\n')
 lic = (root / 'assets/fonts/OFL.txt').read_text(encoding='utf-8').rstrip('\n')
-html = html.replace('<link rel="stylesheet" href="css/style.css?v=yav2">', '<style>\n' + css + '\n  </style>')
+html = html.replace('<link rel="stylesheet" href="css/style.css?v=yav3">', '<style>\n' + css + '\n  </style>')
 html = html.replace('<script src="js/main.js?v=yav1"></script>',
     '<script>\n' + js + '\n  </script>\n  <script type="text/plain" id="playfair-license">\n' + lic + '\n\n  </script>')
 html = re.sub(r'src="(assets/[^"]+)"', lambda m: f'src="{data_uri(m.group(1))}"', html)
