@@ -995,7 +995,7 @@ strong { font-weight: 700; }
 
 /* ЯВЬ: логотип, фраза, формула, вводный абзац */
 .hero h1 { margin: .5rem 0 0; line-height: 0; letter-spacing: 0; font-size: 1rem; }
-.yav-logo { display: block; width: clamp(280px, 24vw, 400px); height: auto; margin-inline: auto; color: var(--milk, #f8f3ec); filter: drop-shadow(0 5px 28px #22030baa); }
+.yav-logo { display: block; width: clamp(240px, 17.5vw, 340px); height: auto; margin-inline: auto; color: var(--milk, #f8f3ec); filter: drop-shadow(0 5px 28px #22030baa); }
 .hero .hero-tagline { margin: clamp(1rem, 2vw, 1.8rem) auto 0; max-width: 34ch; font-size: clamp(1.2rem, 1.7vw, 1.7rem); text-shadow: 0 1px 2px #1f050a, 0 2px 14px #1f050a; }
 .formula { margin-top: 1.4rem; font-size: clamp(.95rem, 1.5vw, 1.35rem); font-weight: 650; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; color: var(--wine); }
 .formula i { font-style: normal; padding: 0 .3em; color: #b8924f; }
@@ -1006,4 +1006,12 @@ strong { font-weight: 700; }
   .yav-logo { width: min(86vw, 380px); }
   .hero .hero-tagline { max-width: 20ch; font-size: clamp(1.2rem, 5.4vw, 1.6rem); }
   .formula { font-size: clamp(.78rem, 3.7vw, 1.1rem); letter-spacing: .06em; }
+}
+
+/* Компьютер: текст первого экрана ниже лиц */
+@media (min-width: 761px) and (min-aspect-ratio: 4/3) {
+  .hero { min-height: calc(max(660px, 100svh) + clamp(110px, 16vh, 170px) + clamp(40px, 9svh, 100px)); }
+  .hero .eyebrow { margin-bottom: .4rem; }
+  .hero .join { margin-top: clamp(1.4rem, 2.4vw, 2.4rem); gap: 1.1rem; }
+  .hero .hero-tagline { margin-top: clamp(.6rem, 1.2vw, 1.1rem); }
 }
