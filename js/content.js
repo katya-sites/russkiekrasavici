@@ -2,8 +2,8 @@
    Если в sheet указаны ссылки на опубликованные CSV из Google-таблицы, значения берутся из неё. */
 window.CLUB = {
  "settings": {
-  "payUrl": "https://payform.ru/5udenWC/",
-  "freeUrl": "https://t.me/russkiekrasavici",
+  "payUrl": "https://payform.ru/67dhRUV/",
+  "freeUrl": "https://t.me/yavclub",
   "price": "5 000 ₽",
   "startDate": "5 января 2027 года",
   "activeMonth": "январь"
