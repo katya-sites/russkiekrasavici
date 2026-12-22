@@ -7,7 +7,7 @@ docs = [
 ]
 def convert(path):
     h = subprocess.run(['pandoc', str(path), '-t', 'html5', '--wrap=none'], capture_output=True, text=True, check=True).stdout
-    h = re.sub(r'</?u>', '', h)
+    h = re.sub(r'</?(u|mark)>', '', h)
     paras = re.findall(r'<p>(.*?)</p>', h, flags=re.S)
     out, lst, first, seen_num = [], [], True, False
     def flush():
@@ -26,7 +26,12 @@ def convert(path):
             seen_num = True; out.append(f'<h2>{m.group(1)}</h2>')
         else: out.append(f'<p>{p}</p>'); first = False if first and not m else first
     flush()
-    return '\n'.join(out)
+    res = '\n'.join(out)
+    # правки редакции 22.12.2026 (по присланным PDF)
+    res = res.replace('с момента ее размещения Организатором', 'с момента ее размещения на сайте https://russkiekrasavici.ru Организатором')
+    res = res.replace('Telegram: t.me/zlakolya</p>', 'Telegram: t.me/zlakoly</p>\n<p>Сайт: https://russkiekrasavici.ru</p>')
+    res = res.replace('<a href="https://t.me/zlakolya">https://t.me/zlakolya</a></p>', '<a href="https://t.me/zlakoly">https://t.me/zlakoly</a></p>\n<p>Сайт: https://russkiekrasavici.ru</p>')
+    return res
 tpl = '''<!doctype html>
 <html lang="ru">
 <head>
