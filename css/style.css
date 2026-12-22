@@ -991,3 +991,19 @@ strong { font-weight: 700; }
 .facet-7 .facet-photo img { object-position: 50% 30%; }
 .facet-9 .facet-photo img { object-position: 50% 25%; }
 .facet-2 .facet-photo img { object-position: 45% 42%; }
+
+
+/* ЯВЬ: логотип, фраза, формула, вводный абзац */
+.hero h1 { margin: .5rem 0 0; line-height: 0; letter-spacing: 0; font-size: 1rem; }
+.yav-logo { display: block; width: clamp(280px, 24vw, 400px); height: auto; margin-inline: auto; color: var(--milk, #f8f3ec); filter: drop-shadow(0 5px 28px #22030baa); }
+.hero .hero-tagline { margin: clamp(1rem, 2vw, 1.8rem) auto 0; max-width: 34ch; font-size: clamp(1.2rem, 1.7vw, 1.7rem); text-shadow: 0 1px 2px #1f050a, 0 2px 14px #1f050a; }
+.formula { margin-top: 1.4rem; font-size: clamp(.95rem, 1.5vw, 1.35rem); font-weight: 650; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; color: var(--wine); }
+.formula i { font-style: normal; padding: 0 .3em; color: #b8924f; }
+.about-panel .formula + p { margin-top: 1.6rem; }
+.about-panel p + p { margin-top: 1rem; }
+.inside-lead { max-width: 62ch; margin: 0 auto clamp(2.4rem, 4vw, 4rem); text-align: center; font-size: clamp(1.05rem, 1.3vw, 1.25rem); }
+@media (max-width: 760px) {
+  .yav-logo { width: min(86vw, 380px); }
+  .hero .hero-tagline { max-width: 20ch; font-size: clamp(1.2rem, 5.4vw, 1.6rem); }
+  .formula { font-size: clamp(.78rem, 3.7vw, 1.1rem); letter-spacing: .06em; }
+}
